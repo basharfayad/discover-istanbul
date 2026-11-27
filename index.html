@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover Istanbul - Explore the beauty, history and culture of Istanbul.">
+
+    <title>Discover Istanbul | Explore the City</title>
+
+    <!-- MapLibre CSS -->
+    <link
+        href="https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.css"
+        rel="stylesheet"
+    >
+
+    <!-- Scene3D CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/@maptoolkit/maplibre-scene3d-control@0.3.3/dist/maplibre-scene3d-control.css"
+    >
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+        }
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="scroll-progress"></div>
+
+    <header class="navbar">
+        <a href="#" class="logo">DISCOVER<span>ISTANBUL.</span></a>
+
+        
+<nav class="nav-links" id="nav-links">
+    <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+    <a href="#explore" data-en="Explore" data-ar="استكشف">Explore</a>
+    <a href="#tower" data-en="3D Experience" data-ar="تجربة ثلاثية الأبعاد">3D Experience</a>
+    <a href="#about" data-en="About" data-ar="عن إسطنبول">About</a>
+</nav>
+
+<button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+
+        <button id="language-btn" class="language-btn">عربي</button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <span class="eyebrow"
+                    data-en="THE CITY WHERE EAST MEETS WEST"
+                    data-ar="المدينة التي يلتقي فيها الشرق بالغرب">
+                    THE CITY WHERE EAST MEETS WEST
+                </span>
+
+                <h1>
+                    <span data-en="Discover the magic of" data-ar="اكتشف سحر">Discover the magic of</span>
+                    <strong data-en="Istanbul." data-ar="إسطنبول.">Istanbul.</strong>
+                </h1>
+
+                <p
+                    data-en="A city of timeless beauty, fascinating history, and unforgettable experiences."
+                    data-ar="مدينة الجمال الخالد والتاريخ الساحر والتجارب التي لا تُنسى.">
+                    A city of timeless beauty, fascinating history, and unforgettable experiences.
+                </p>
+
+                <a href="#explore" class="explore-btn"
+                    data-en="EXPLORE THE CITY ↗"
+                    data-ar="اكتشف المدينة ↗">
+                    EXPLORE THE CITY ↗
+                </a>
+            </div>
+
+            <div class="hero-bottom">
+                <span>41°00'49.0"N — 28°58'39.0"E</span>
+                <span>ISTANBUL, TÜRKİYE</span>
+            </div>
+
+            <div class="scroll-indicator">
+                <span data-en="SCROLL TO EXPLORE" data-ar="مرر للاستكشاف">SCROLL TO EXPLORE</span>
+                <div></div>
+            </div>
+
+        </section>
+
+        <section class="intro" id="about">
+            <span class="section-label"
+                data-en="A CITY LIKE NO OTHER"
+                data-ar="مدينة لا تشبه أي مدينة">
+                A CITY LIKE NO OTHER
+            </span>
+
+            <h2
+                data-en="More than a destination. A feeling."
+                data-ar="أكثر من مجرد وجهة... إنها إحساس.">
+                More than a destination. A feeling.
+            </h2>
+
+            <p
+                data-en="From the historic streets of Sultanahmet to the beautiful shores of the Bosphorus, Istanbul invites you to discover something extraordinary."
+                data-ar="من شوارع السلطان أحمد التاريخية إلى ضفاف البوسفور الساحرة، تدعوك إسطنبول لاكتشاف شيء استثنائي.">
+                From the historic streets of Sultanahmet to the beautiful shores of the Bosphorus, Istanbul invites you to discover something extraordinary.
+            </p>
+        </section>
+
+
+<!-- 3D ISTANBUL MAP -->
+
+<section class="map-section" id="istanbul-map">
+
+    <div class="map-heading">
+        <span data-en="EXPLORE THE CITY" data-ar="اكتشف المدينة">
+            EXPLORE THE CITY
+        </span>
+
+        <h2 data-en="Istanbul in 3D" data-ar="إسطنبول ثلاثية الأبعاد">
+            Istanbul in 3D
+        </h2>
+
+        <p
+            data-en="Explore Istanbul from a whole new perspective."
+            data-ar="اكتشف إسطنبول من منظور ثلاثي الأبعاد جديد."
+        >
+            Explore Istanbul from a whole new perspective.
+        </p>
+    </div>
+
+    <div class="map-container">
+
+        <div id="istanbul-map-canvas"></div>
+<div id="landmark-tooltip" class="landmark-tooltip">
+    <span id="landmark-name"></span>
+    <p id="landmark-description"></p>
+</div>
+        <div class="map-label">
+            <span data-en="INTERACTIVE 3D MAP" data-ar="خريطة ثلاثية الأبعاد تفاعلية">
+                INTERACTIVE 3D MAP
+            </span>
+            <p data-en="Drag to explore · Scroll to zoom"
+               data-ar="اسحب للاستكشاف · مرّر للتقريب">
+                Drag to explore · Scroll to zoom
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="tower-section" id="tower">
+
+    <div class="tower-info">
+
+        <span class="section-label"
+            data-en="INTERACTIVE 3D EXPERIENCE"
+            data-ar="تجربة ثلاثية الأبعاد تفاعلية">
+            INTERACTIVE 3D EXPERIENCE
+        </span>
+
+        <h2>
+            <span data-en="Discover" data-ar="اكتشف"></span>
+            <span data-en="Galata Tower." data-ar="برج غلطة."></span>
+        </h2>
+
+        <p
+            data-en="Explore one of Istanbul's most iconic landmarks in an interactive three-dimensional experience."
+            data-ar="استكشف أحد أشهر معالم إسطنبول التاريخية من خلال تجربة تفاعلية ثلاثية الأبعاد.">
+            Explore one of Istanbul's most iconic landmarks in an interactive three-dimensional experience.
+        </p>
+
+        <div class="tower-hint"
+            data-en="↔ DRAG TO ROTATE · SCROLL TO ZOOM"
+            data-ar="↔ اسحب للتدوير · مرر للتقريب والإبعاد">
+            ↔ DRAG TO ROTATE · SCROLL TO ZOOM
+        </div>
+
+    </div>
+
+    <div class="tower-viewer">
+        <canvas id="tower-canvas"></canvas>
+        <div class="tower-caption"
+            data-en="GALATA TOWER · ISTANBUL"
+            data-ar="برج غلطة · إسطنبول">
+            GALATA TOWER · ISTANBUL
+        </div>
+    </div>
+
+</section>
+
+
+        <section class="explore-section" id="explore">
+            <span class="section-label"
+                data-en="START YOUR JOURNEY"
+                data-ar="ابدأ رحلتك">
+                START YOUR JOURNEY
+            </span>
+
+            <h2 data-en="Explore Istanbul" data-ar="استكشف إسطنبول">
+                Explore Istanbul
+            </h2>
+
+         
+<div class="explore-grid">
+
+    <article class="place-card" data-place="hagia">
+        <div class="place-image hagia"></div>
+        <div class="place-details">
+            <span>01 — HISTORICAL LANDMARK</span>
+            <h3 data-en="Hagia Sophia" data-ar="آيا صوفيا">Hagia Sophia</h3>
+            <p data-en="History & Architecture" data-ar="التاريخ والعمارة">History & Architecture</p>
+            <button class="discover-place" data-en="DISCOVER ↗" data-ar="اكتشف ↗">DISCOVER ↗</button>
+        </div>
+    </article>
+
+    <article class="place-card" data-place="bosphorus">
+        <div class="place-image bosphorus"></div>
+        <div class="place-details">
+            <span>02 — NATURAL BEAUTY</span>
+            <h3 data-en="Bosphorus" data-ar="البوسفور">Bosphorus</h3>
+            <p data-en="Views & Experiences" data-ar="الإطلالات والتجارب">Views & Experiences</p>
+            <button class="discover-place" data-en="DISCOVER ↗" data-ar="اكتشف ↗">DISCOVER ↗</button>
+        </div>
+    </article>
+
+    <article class="place-card" data-place="galata">
+        <div class="place-image galata"></div>
+        <div class="place-details">
+            <span>03 — ICONIC LANDMARK</span>
+            <h3 data-en="Galata Tower" data-ar="برج غلطة">Galata Tower</h3>
+            <p data-en="Culture & Landmarks" data-ar="الثقافة والمعالم">Culture & Landmarks</p>
+            <button class="discover-place" data-en="DISCOVER ↗" data-ar="اكتشف ↗">DISCOVER ↗</button>
+        </div>
+    </article>
+
+    <article class="place-card" data-place="bazaar">
+        <div class="place-image bazaar"></div>
+        <div class="place-details">
+            <span>04 — LOCAL CULTURE</span>
+            <h3 data-en="Grand Bazaar" data-ar="السوق الكبير">Grand Bazaar</h3>
+            <p data-en="Shopping & Culture" data-ar="التسوق والثقافة">Shopping & Culture</p>
+            <button class="discover-place" data-en="DISCOVER ↗" data-ar="اكتشف ↗">DISCOVER ↗</button>
+        </div>
+    </article>
+
+</div>
+
+        </section>
+    </main>
+
+<!-- CINEMATIC DESTINATION GALLERY -->
+<!-- PLAN YOUR ISTANBUL TRIP -->
+
+<section class="trip-planner" id="plan-trip">
+
+    <div class="trip-heading">
+
+        <span class="section-label"
+            data-en="YOUR JOURNEY STARTS HERE"
+            data-ar="رحلتك تبدأ من هنا">
+            YOUR JOURNEY STARTS HERE
+        </span>
+
+        <h2
+            data-en="Plan Your Istanbul Escape"
+            data-ar="خطط لرحلتك إلى إسطنبول">
+            Plan Your Istanbul Escape
+        </h2>
+
+        <p
+            data-en="Create your own Istanbul experience."
+            data-ar="صمّم تجربتك الخاصة في إسطنبول.">
+            Create your own Istanbul experience.
+        </p>
+
+    </div>
+
+    <div class="trip-planner-content">
+
+        <div class="trip-form">
+
+            <label data-en="How many days?"
+                   data-ar="كم يومًا؟">
+                How many days?
+            </label>
+
+            <select id="trip-days">
+                <option value="1">1 Day</option>
+                <option value="2">2 Days</option>
+                <option value="3" selected>3 Days</option>
+                <option value="4">4 Days</option>
+                <option value="5">5 Days</option>
+            </select>
+
+            <label data-en="What do you love?"
+                   data-ar="ما الذي تحب استكشافه؟">
+                What do you love?
+            </label>
+
+            <div class="trip-interests">
+
+                <label>
+                    <input type="checkbox" value="history" checked>
+                    <span data-en="History & Culture"
+                          data-ar="التاريخ والثقافة">
+                        History & Culture
+                    </span>
+                </label>
+
+                <label>
+                    <input type="checkbox" value="nature" checked>
+                    <span data-en="Nature & Views"
+                          data-ar="الطبيعة والإطلالات">
+                        Nature & Views
+                    </span>
+                </label>
+
+                <label>
+                    <input type="checkbox" value="food">
+                    <span data-en="Food & Shopping"
+                          data-ar="الطعام والتسوق">
+                        Food & Shopping
+                    </span>
+                </label>
+
+            </div>
+
+            <button id="generate-trip"
+                data-en="CREATE MY ITINERARY"
+                data-ar="أنشئ برنامج رحلتي">
+                CREATE MY ITINERARY
+            </button>
+
+        </div>
+
+        <div class="trip-result" id="trip-result">
+
+            <span>✦</span>
+
+            <h3
+                data-en="Your Istanbul Story"
+                data-ar="حكايتك في إسطنبول">
+                Your Istanbul Story
+            </h3>
+
+            <p
+                data-en="Your personalized journey will appear here."
+                data-ar="سيظهر برنامج رحلتك المخصص هنا.">
+                Your personalized journey will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="gallery-section" id="gallery">
+
+    <div class="gallery-heading">
+
+        <span class="section-label"
+            data-en="CAPTURE THE MOMENT"
+            data-ar="التقط اللحظة">
+            CAPTURE THE MOMENT
+        </span>
+
+        <h2
+            data-en="Istanbul Through Our Lens"
+            data-ar="إسطنبول بعدستنا">
+            Istanbul Through Our Lens
+        </h2>
+
+        <p
+            data-en="Discover the beauty of Istanbul, one moment at a time."
+            data-ar="اكتشف جمال إسطنبول، لحظة تلو الأخرى.">
+            Discover the beauty of Istanbul, one moment at a time.
+        </p>
+
+    </div>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=1200" alt="Hagia Sophia">
+            <div class="gallery-caption">
+                <span>01 — HISTORICAL BEAUTY</span>
+                <h3 data-en="Hagia Sophia" data-ar="آيا صوفيا">Hagia Sophia</h3>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1527838832700-5059252407fa?w=900" alt="Bosphorus">
+            <div class="gallery-caption">
+                <span>02 — THE BOSPHORUS</span>
+                <h3 data-en="Between Two Continents" data-ar="بين قارتين">Between Two Continents</h3>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=900" alt="Istanbul">
+            <div class="gallery-caption">
+                <span>03 — CITY LANDMARK</span>
+                <h3 data-en="Istanbul Skyline" data-ar="أفق إسطنبول">Istanbul Skyline</h3>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=900" alt="Istanbul city life">
+            <div class="gallery-caption">
+                <span>04 — CITY LIFE</span>
+                <h3 data-en="The City's Energy" data-ar="نبض المدينة">The City's Energy</h3>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900" alt="Istanbul at night">
+            <div class="gallery-caption">
+                <span>05 — AFTER DARK</span>
+                <h3 data-en="Istanbul at Night" data-ar="إسطنبول ليلًا">Istanbul at Night</h3>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CINEMATIC GALLERY LIGHTBOX -->
+
+<div class="gallery-lightbox" id="gallery-lightbox">
+
+    <button class="gallery-close" id="gallery-close" aria-label="Close">
+        &times;
+    </button>
+
+    <button class="gallery-nav gallery-prev" id="gallery-prev" aria-label="Previous image">
+        &#10094;
+    </button>
+
+    <div class="gallery-lightbox-content">
+        <img id="lightbox-image" src="" alt="Istanbul destination">
+
+        <div class="lightbox-caption">
+            <span id="lightbox-counter">01 / 05</span>
+            <h3 id="lightbox-title"></h3>
+        </div>
+    </div>
+
+    <button class="gallery-nav gallery-next" id="gallery-next" aria-label="Next image">
+        &#10095;
+    </button>
+
+</div>
+
+<div class="place-modal" id="place-modal">
+    <div class="modal-content">
+        <button id="close-modal" class="close-modal">✕</button>
+        <img id="modal-image" src="" alt="Istanbul landmark">
+        <div class="modal-info">
+            <span id="modal-category"></span>
+            <h2 id="modal-title"></h2>
+            <p id="modal-description"></p>
+        </div>
+    </div>
+</div>
+
+    <footer>
+        <a href="#" class="logo">DISCOVER<span>ISTANBUL.</span></a>
+        <p>Made for explorers. © 2026 Discover Istanbul.</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+    <!-- GOLDEN CURSOR GLOW -->
+
+<div class="cursor-glow"></div>
+</body>
+</html>
